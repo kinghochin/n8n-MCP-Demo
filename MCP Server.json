@@ -1,0 +1,273 @@
+{
+  "name": "MCP Server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "f7a1781f-0437-41f2-afb6-0b97675e2823"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        -208
+      ],
+      "id": "4a6e15e6-d94d-428c-8a8f-3959160cf010",
+      "name": "MCP Server Trigger",
+      "webhookId": "f7a1781f-0437-41f2-afb6-0b97675e2823"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ml9oE_7dJCZ9jRXAFJhH26B5FLHrjj2GxEUd7zrotQU",
+          "mode": "list",
+          "cachedResultName": "wine list",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "wines",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        16
+      ],
+      "id": "84c753f5-2251-4872-a65a-32c2dbe200d0",
+      "name": "Get All Wines",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ml9oE_7dJCZ9jRXAFJhH26B5FLHrjj2GxEUd7zrotQU",
+          "mode": "list",
+          "cachedResultName": "wine list",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "wines",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wine name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('wine_name__using_to_match_', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "wine name"
+          ],
+          "schema": [
+            {
+              "id": "wine name",
+              "displayName": "wine name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        16
+      ],
+      "id": "a79e832c-ad8b-4433-ab96-77d997095f8e",
+      "name": "Add Wine",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "allowFileUploads": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        416,
+        -240
+      ],
+      "id": "ddfafbca-ea81-4d62-9ff4-001ff652089d",
+      "name": "When chat message received",
+      "webhookId": "8ebcef5a-bd11-4e49-b534-4b384cd6cb10"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        -240
+      ],
+      "id": "9404b67e-b25d-4e35-8949-4e528021c003",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "",
+        "serverTransport": "httpStreamable",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        864,
+        0
+      ],
+      "id": "a9b5af1a-f7e2-4095-9713-04b5fb866e95",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -16
+      ],
+      "id": "7568238e-46c6-4139-927f-555dd1c446b1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## My Wine MCP Server\n",
+        "height": 464,
+        "width": 608
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -336,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "f697e341-8e86-46ff-9bb9-77e1819e8fb1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## MCP Client for Testing\n",
+        "height": 464,
+        "width": 720,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        352,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "912340ba-8539-4336-a274-416e673dcdbc",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get All Wines": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Wine": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "15bc2466-d7ba-4854-a043-22a1df269a4b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5feb1a4030addbc4d6d69a1863b8dc615c17ec33ea1a1c8e12c59626dd7bccfa"
+  },
+  "id": "ZRPfRR98sEs8CSVy",
+  "tags": []
+}
